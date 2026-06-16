@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barnstable MTSS Manual</title>
+<style>
+:root {
+  --bps-navy: #1E3278;
+  --bps-navy-soft: #EAEDF6;
+  --bps-red: #BE281E;
+  --bps-gray: #969696;
+  --bps-charcoal: #202124;
+  --bps-muted: #5F6368;
+  --bps-border: #DCDCE6;
+  --bps-surface: #FFFFFF;
+  --bps-soft-surface: #F7F8FA;
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --reading: 860px;
+  --wide: 1200px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--bps-charcoal);
+  background: var(--bps-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.25; color: var(--bps-navy); font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: var(--bps-navy); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bps-surface);
+  border-bottom: 1px solid var(--bps-border);
+}
+.header-inner {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.logo-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-mark {
+  width: 40px; height: 40px;
+  flex: 0 0 auto;
+  display: block;
+}
+.logo-mark .fig-red { fill: var(--bps-red); }
+.logo-mark .fig-navy { fill: var(--bps-navy); }
+.site-title-group { display: flex; flex-direction: column; line-height: 1.1; }
+.site-title { font-size: 17px; font-weight: 700; color: var(--bps-navy); letter-spacing: .01em; }
+.site-sub { font-size: 12px; color: var(--bps-muted); }
+
+.primary-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.primary-nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--bps-charcoal);
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.primary-nav a:hover { background: var(--bps-soft-surface); }
+.primary-nav a.active { color: var(--bps-navy); font-weight: 700; }
+.primary-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: 2px;
+  height: 2px;
+  background: var(--bps-red);
+  border-radius: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--bps-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--bps-navy);
+}
+
+/* ---------- Draft banner ---------- */
+.draft-banner {
+  background: var(--bps-navy);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px 20px;
+}
+.draft-banner strong { color: #fff; }
+.draft-banner .dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--bps-red);
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
+section[id] { scroll-margin-top: 96px; }
+.band { padding: 64px 0; }
+.band + .band { border-top: 1px solid var(--bps-border); }
+.band.soft { background: var(--bps-soft-surface); }
+.reading { max-width: var(--reading); }
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bps-muted);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+.section-head h2 { font-size: 27px; margin: 0; }
+.lead { font-size: 18px; color: var(--bps-charcoal); }
+
+/* ---------- Hero / Vision ---------- */
+.hero { padding: 80px 0 68px; }
+.hero .wrap { max-width: 960px; }
+.vision-eyebrow {
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bps-muted);
+  font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px;
+}
+.vision-eyebrow::before {
+  content: "";
+  width: 28px; height: 3px;
+  background: var(--bps-red);
+  border-radius: 2px;
+}
+.vision {
+  position: relative;
+  padding-left: 28px;
+  margin: 0 0 36px;
+}
+.vision::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 4px;
+  background: var(--bps-red);
+  border-radius: 3px;
+}
+.vision p {
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--bps-navy);
+  margin: 0;
+}
+.vision .accelerate { color: var(--bps-red); }
+.hero-support { max-width: 720px; color: var(--bps-muted); font-size: 17px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--bps-navy); color: #fff; }
+.btn-primary:hover { background: #182859; }
+.btn-secondary { background: #fff; color: var(--bps-navy); border-color: var(--bps-navy); }
+.btn-secondary:hover { background: var(--bps-navy-soft); }
+
+/* ---------- Quick access cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.qcard {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--bps-border);
+  border-radius: 8px;
+  padding: 22px 22px 20px;
+  text-decoration: none;
+  color: var(--bps-charcoal);
+  transition: border-color .15s, box-shadow .15s;
+}
+.qcard:hover { border-color: var(--bps-navy); box-shadow: 0 2px 10px rgba(30,50,120,.07); }
+.qcard .num { font-size: 12px; font-weight: 700; color: var(--bps-gray); letter-spacing: .08em; }
+.qcard h3 { font-size: 18px; margin: 8px 0 6px; }
+.qcard p { font-size: 14px; color: var(--bps-muted); margin: 0; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.badge-t1 { color: var(--bps-navy); border: 1px solid var(--bps-navy); background: #fff; }
+.badge-t2 { color: #3a4a6b; background: var(--bps-navy-soft); }
+.badge-t3 { color: var(--bps-red); border: 1px solid var(--bps-red); background: #fff; }
+.badge-draft { color: var(--bps-muted); background: #ECECF0; }
+.badge-approved { color: #fff; background: var(--bps-navy); }
+.badge-review { color: #fff; background: var(--bps-red); }
+
+/* ---------- Generic content ---------- */
+.content h3 { font-size: 20px; margin: 32px 0 10px; }
+.content h4 { font-size: 16px; color: var(--bps-charcoal); margin: 22px 0 6px; }
+.content ul { margin: 0 0 1em; padding-left: 20px; }
+.content li { margin-bottom: 6px; }
+.callout {
+  background: var(--bps-soft-surface);
+  border: 1px solid var(--bps-border);
+  border-left: 4px solid var(--bps-navy);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.callout.red { border-left-color: var(--bps-red); }
+.callout h4 { margin-top: 0; color: var(--bps-navy); }
+.callout p:last-child { margin-bottom: 0; }
+
+.kv {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  border: 1px solid var(--bps-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.kv .k, .kv .v { padding: 14px 18px; border-bottom: 1px solid var(--bps-border); }
+.kv .k { background: var(--bps-soft-surface); font-weight: 700; color: var(--bps-navy); }
+.kv > :nth-last-child(1), .kv > :nth-last-child(2) { border-bottom: none; }
+
+/* ---------- Pathway columns ---------- */
+.pathways { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.pathway {
+  background: #fff;
+  border: 1px solid var(--bps-border);
+  border-radius: 8px;
+  padding: 24px;
+}
+.pathway.primary { border-top: 3px solid var(--bps-navy); }
+.pathway.supplemental { border-top: 3px solid var(--bps-gray); }
+.pathway h3 { margin-top: 0; font-size: 18px; }
+.pathway .tag { font-size: 12px; color: var(--bps-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 16px 0 0; }
+.steps li {
+  position: relative;
+  padding: 0 0 16px 40px;
+  margin: 0;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0;
+  width: 26px; height: 26px;
+  background: var(--bps-navy);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px; top: 28px; bottom: 6px;
+  width: 2px;
+  background: var(--bps-border);
+}
+.steps strong { display: block; color: var(--bps-charcoal); }
+.steps span { font-size: 14px; color: var(--bps-muted); }
+
+.cycle-banner {
+  margin-top: 24px;
+  background: var(--bps-navy);
+  color: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  text-align: center;
+  font-weight: 700;
+}
+.cycle-banner span { color: #cdd6ee; font-weight: 400; display: block; font-size: 14px; margin-top: 4px; }
+
+/* ---------- Decision cards ---------- */
+.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-top: 22px; }
+.decision {
+  border: 1px solid var(--bps-border);
+  border-radius: 8px;
+  padding: 18px;
+  background: #fff;
+}
+.decision .label { font-weight: 700; color: var(--bps-navy); font-size: 16px; margin-bottom: 4px; }
+.decision.exit .label { color: var(--bps-red); }
+.decision p { font-size: 14px; color: var(--bps-muted); margin: 0; }
+
+/* ---------- Filters + table ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 22px; }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.filter-group .glabel { font-size: 12px; color: var(--bps-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
+.chip {
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--bps-border);
+  background: #fff;
+  color: var(--bps-charcoal);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--bps-navy); }
+.chip.active { background: var(--bps-navy); color: #fff; border-color: var(--bps-navy); }
+.chip.active.red { background: var(--bps-red); border-color: var(--bps-red); }
+
+table.catalog { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.catalog th, table.catalog td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--bps-border); vertical-align: top; }
+table.catalog th { background: var(--bps-soft-surface); color: var(--bps-navy); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+table.catalog tr:hover td { background: #fafbfd; }
+.measure-tag { display:inline-block; font-size:12px; background: var(--bps-navy-soft); color:#33425f; padding:2px 8px; border-radius:4px; margin:1px 3px 1px 0; }
+.role-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:4px; white-space:nowrap; }
+.role-first { background: var(--bps-navy); color:#fff; }
+.role-supp { background:#fff; color: var(--bps-muted); border:1px solid var(--bps-border); }
+
+/* ---------- Subject tabs ---------- */
+.subject-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--bps-border);
+  margin: 8px 0 28px;
+}
+.subject-tab {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bps-muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 20px;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+.subject-tab:hover { color: var(--bps-charcoal); }
+.subject-tab[aria-selected="true"] { color: var(--bps-navy); border-bottom-color: var(--bps-red); }
+.subject-tab .tabnote { display:block; font-size:11px; font-weight:400; color: var(--bps-gray); text-transform:none; letter-spacing:0; }
+.subject-panel { display: none; }
+.subject-panel.active { display: block; }
+.subhead { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--bps-muted); font-weight:700; margin:36px 0 12px; }
+.subhead:first-of-type { margin-top: 8px; }
+
+/* ---------- Screening timeline ---------- */
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 4px 0 8px; }
+.tl-step {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--bps-border);
+  border-top: 3px solid var(--bps-navy);
+  border-radius: 8px;
+  padding: 18px 18px 16px;
+}
+.tl-step .when { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color: var(--bps-red); margin-bottom:6px; }
+.tl-step h4 { margin:0 0 6px; font-size:16px; color:var(--bps-navy); }
+.tl-step p { margin:0; font-size:14px; color: var(--bps-muted); }
+@media (max-width: 760px){ .timeline { grid-template-columns: 1fr; } }
+.empty-row td { text-align: center; color: var(--bps-muted); padding: 28px; font-style: italic; }
+
+/* ---------- Accordion ---------- */
+.accordion { border: 1px solid var(--bps-border); border-radius: 8px; overflow: hidden; margin-top: 18px; }
+.accordion + .accordion { margin-top: 12px; }
+.acc-head {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: none;
+  padding: 16px 20px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bps-navy);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.acc-head:hover { background: var(--bps-soft-surface); }
+.acc-head .chev { transition: transform .2s; color: var(--bps-gray); flex: 0 0 auto; }
+.acc-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.acc-head .htext { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.acc-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+.acc-body.open { padding: 4px 20px 20px; }
+.acc-body ul { margin-top: 8px; }
+
+/* ---------- Under-development panel ---------- */
+.dev-panel {
+  border: 1px dashed var(--bps-border);
+  border-radius: 8px;
+  padding: 28px;
+  background: var(--bps-soft-surface);
+  text-align: center;
+}
+.dev-panel h3 { margin-top: 0; }
+.dev-panel .badge { margin-bottom: 14px; }
+.dev-panel p { max-width: 560px; margin: 0 auto 4px; color: var(--bps-muted); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--bps-border);
+  background: var(--bps-soft-surface);
+  padding: 40px 0;
+  font-size: 13px;
+  color: var(--bps-muted);
+}
+.footer-inner { max-width: var(--wide); margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .pathways { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; }
+  .kv .k { border-bottom: none; }
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: #fff;
+    border-bottom: 1px solid var(--bps-border);
+    padding: 8px 16px 16px;
+    gap: 2px;
+  }
+  .primary-nav.open { display: flex; }
+  .primary-nav a.active::after { display: none; }
+  .nav-toggle { display: inline-block; }
+  .header-inner { position: relative; flex-wrap: wrap; }
+  .vision p { font-size: 23px; }
+  .wrap, .header-inner, .footer-inner { padding-left: 20px; padding-right: 20px; }
+  .band { padding: 48px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="draft-banner">
+  <span class="dot"></span><strong>Working draft.</strong> This manual is in active development. Many sections will change. Math and Data &amp; Assessment guidance is still being built.
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo-lockup" href="#top" aria-label="Barnstable MTSS home">
+      <svg class="logo-mark" viewBox="0 0 40 40" role="img" aria-label="Barnstable Public Schools mark">
+        <path class="fig-navy" d="M14 6c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4zm0 10c3.6 0 6 2.2 6 6v8h-12v-8c0-3.8 2.4-6 6-6z"/>
+        <path class="fig-red" d="M26 9c1.9 0 3.4 1.5 3.4 3.4S27.9 15.8 26 15.8s-3.4-1.5-3.4-3.4S24.1 9 26 9zm0 8.5c3 0 5 1.9 5 5.1V31h-8.4v-1.2h-.1V22.6c0-3.2 2-5.1 3.5-5.1z"/>
+      </svg>
+      <span class="site-title-group">
+        <span class="site-title">MTSS Manual</span>
+        <span class="site-sub">Barnstable Public Schools</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#overview">Overview</a>
+      <a href="#process">Process</a>
+      <a href="#interventions">Interventions</a>
+      <a href="#data">Data &amp; Progress</a>
+      <a href="#resources">Resources</a>
+      <a href="#team">Team Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO / VISION -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="vision-eyebrow">Our MTSS Vision</div>
+    <div class="vision">
+      <p>We are committed to a PK&ndash;12 district where our integrated system of comprehensive support consistently facilitates the early identification of student needs. This approach, guided by ongoing data analysis, provides targeted interventions that <span class="accelerate">accelerate progress</span> and cultivate a culture of continuous improvement for every child.</p>
+    </div>
+    <p class="hero-support">This site is the internal how-to guide for the Barnstable Multi-Tiered System of Supports. It explains how students are identified, how interventions are matched and monitored, and how teams make decisions together. Use it as a working tool, not a policy archive.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#process">How the process works</a>
+      <a class="btn btn-secondary" href="#interventions">Browse interventions</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="band soft" id="overview">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <div class="section-head"><h2>Overview</h2></div>
+    <p class="lead reading">The BMTSS is a PK&ndash;12 framework for making sure every student gets the right level of support at the right time, grounded in data and delivered through core instruction.</p>
+
+    <div class="card-grid">
+      <a class="qcard" href="#coherence">
+        <span class="num">01</span>
+        <h3>The Coherence Principle</h3>
+        <p>Intervention extends core instruction. It does not replace it with a competing program.</p>
+      </a>
+      <a class="qcard" href="#tiers">
+        <span class="num">02</span>
+        <h3>The Three Tiers</h3>
+        <p>What Tier 1, 2, and 3 mean and roughly how many students each one serves.</p>
+      </a>
+      <a class="qcard" href="#process">
+        <span class="num">03</span>
+        <h3>Two Pathways In</h3>
+        <p>How students reach intervention: proactive screening and responsive referral.</p>
+      </a>
+      <a class="qcard" href="#data">
+        <span class="num">04</span>
+        <h3>Systems of Record</h3>
+        <p>What lives in Aspen and what lives in Open Architect.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COHERENCE -->
+<section class="band" id="coherence">
+  <div class="wrap reading content">
+    <div class="eyebrow">Foundational commitment</div>
+    <div class="section-head"><h2>The Coherence Principle</h2></div>
+    <p class="lead">Tier 2 and Tier 3 academic intervention should extend and connect to core instruction, not replace it.</p>
+    <p>When a student needs more support, the default is to deepen and accelerate their access to the same core curriculum the rest of the class is learning, using the same language, routines, and materials wherever possible. Intervention diagnoses the specific skill limiting access to grade-level work, provides explicit practice on that skill, and connects the practice back to upcoming core instruction. Students should not learn the same concept twice through two competing programs.</p>
+
+    <h3>In practice</h3>
+    <ul>
+      <li><strong>Start with the core resource.</strong> Planning begins with materials aligned to the core program, not a standalone intervention catalog.</li>
+      <li><strong>Target the diagnosed skill.</strong> Coherence is not reteaching the whole core lesson more slowly. It is addressing the specific subskill gap, then connecting that work to what the student is about to encounter.</li>
+      <li><strong>Use common language and routines.</strong> Interventionists and classroom teachers share terms and procedures so the student experiences one system, not two.</li>
+      <li><strong>Leave the core resource only by team decision.</strong> When a core-aligned resource does not address the diagnosed need after a fair trial, the MTSS team approves a supplemental resource and documents why.</li>
+    </ul>
+
+    <div class="callout">
+      <h4>A note on SEL</h4>
+      <p>The coherence principle is written for academic intervention, where a single core curriculum anchors Tier 1. SEL intervention connects to Tier 1 expectations, family partnership, and culturally responsive practice, but it does not follow the core-resource-first model in the same way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="band soft" id="tiers">
+  <div class="wrap reading content">
+    <div class="eyebrow">How support is organized</div>
+    <div class="section-head"><h2>The Three Tiers</h2></div>
+
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext"><span class="badge badge-t1">Tier 1</span> Core instruction for all students</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>A rigorous, responsive general education environment with differentiation and generalized accommodations. This is the core program, aligned to the Massachusetts Curriculum Frameworks. Eighty to ninety percent of students should be well served here. Universal screening identifies students who may need more.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext"><span class="badge badge-t2">Tier 2</span> Targeted small-group intervention</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>Students who do not make adequate progress in Tier 1 receive more intensive, targeted, research-based intervention in small groups or supplementary time, in addition to core instruction. Roughly five to ten percent of students. Progress is monitored at least every two weeks for six to ten weeks.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext"><span class="badge badge-t3">Tier 3</span> Intensive intervention</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>Intensive intervention for one to five percent of students who have not responded adequately to Tier 2 and are at substantial risk of not meeting grade-level expectations. Provided for longer periods in addition to core instruction, with more frequent progress monitoring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="band" id="process">
+  <div class="wrap content">
+    <div class="eyebrow">The working process</div>
+    <div class="section-head"><h2>Two Pathways to Support</h2></div>
+    <p class="lead reading">Students reach Tier 2 and Tier 3 through two complementary pathways. Both feed the same ongoing monitoring and decision cycle.</p>
+
+    <div class="callout red reading">
+      <h4>System-level signals to check first</h4>
+      <p>Before treating low performance as a student problem, check whether the data points at Tier 1. If <strong>more than 20%</strong> of students are below benchmark in an area, that is a core-instruction concern, not a reason to refer a fifth of the class. And if most students enter Tier 2 through <strong>referral rather than screening</strong>, the screening process likely needs strengthening.</p>
+    </div>
+
+    <div class="pathways">
+      <div class="pathway primary">
+        <span class="tag">Primary &middot; Data-driven</span>
+        <h3>Pathway 1: Proactive Screening</h3>
+        <ol class="steps">
+          <li><strong>Universal support &amp; data review</strong><span>Screen all students; review benchmark and monthly data in PLCs.</span></li>
+          <li><strong>Diagnostic assessment</strong><span>Narrow the specific skill need with targeted diagnostics.</span></li>
+          <li><strong>Intervention matching</strong><span>Match to a core-aligned resource, assign an interventionist, set the monitoring plan, and create the group in Open Architect.</span></li>
+        </ol>
+      </div>
+      <div class="pathway supplemental">
+        <span class="tag">Supplemental &middot; Year-round</span>
+        <h3>Pathway 2: Responsive Referral</h3>
+        <ol class="steps">
+          <li><strong>Teacher or staff referral</strong><span>Teacher first tries and documents their own Tier 1 supports, then refers.</span></li>
+          <li><strong>Information gathering</strong><span>Team reviews the referral and supports tried; data collection continues.</span></li>
+          <li><strong>Student support meeting</strong><span>Team recommends next steps, records the plan in Open Architect, documents the meeting in Aspen.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cycle-banner">
+      Both pathways feed the Ongoing Progress Monitoring &amp; Decision-Making Cycle
+      <span>The MTSS team meets monthly &rarr; reviews all available PM data &rarr; decides &rarr; documents, communicates, repeats</span>
+    </div>
+
+    <h3 style="margin-top:48px;">The four decisions</h3>
+    <p class="reading">The MTSS team meets <strong>monthly</strong> and reviews all available progress-monitoring data for every student in intervention. For each student, the team makes one of the four decisions below. This is the common decision language across literacy, SEL, and every section to come.</p>
+    <div class="decisions">
+      <div class="decision"><div class="label">Continue</div><p>Adequate progress. Keep the current plan.</p></div>
+      <div class="decision"><div class="label">Adjust</div><p>Some progress, not at the expected rate. Change approach, frequency, group size, or materials.</p></div>
+      <div class="decision"><div class="label">Intensify</div><p>Minimal or no progress. Move toward Tier 3 or increase dosage.</p></div>
+      <div class="decision exit"><div class="label">Exit</div><p>Met benchmark on two consecutive checks. Return to Tier 1 with a monitoring plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVENTIONS -->
+<section class="band soft" id="interventions">
+  <div class="wrap content">
+    <div class="eyebrow">Intervention catalog</div>
+    <div class="section-head"><h2>Interventions</h2></div>
+    <p class="lead reading">Each subject follows the same structure: a screening and placement timeline, the progress-monitoring measures used, the resource catalog, and the rule for when to leave the core resource. Literacy is the first completed area. SEL is a working draft. Math is being built next year.</p>
+
+    <div class="subject-tabs" role="tablist">
+      <button class="subject-tab" role="tab" aria-selected="true" data-subject="literacy">Literacy</button>
+      <button class="subject-tab" role="tab" aria-selected="false" data-subject="sel">SEL</button>
+      <button class="subject-tab" role="tab" aria-selected="false" data-subject="math">Math<span class="tabnote">Coming next year</span></button>
+    </div>
+
+    <!-- LITERACY PANEL -->
+    <div class="subject-panel active" data-panel="literacy">
+      <div class="subhead">Screening &amp; placement timeline</div>
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="when">First month of school</div>
+          <h4>Schoolwide screening</h4>
+          <p>STAR Reading is administered to all students as the universal literacy screener within the first month.</p>
+        </div>
+        <div class="tl-step">
+          <div class="when">Interim</div>
+          <h4>Decide on diagnostics</h4>
+          <p>The team reviews screening results and decides whether a student needs diagnostic assessment to narrow the skill. Diagnostics use the same CBM tools used for progress monitoring (LSF, PSF, ORF, QPS).</p>
+        </div>
+        <div class="tl-step">
+          <div class="when">Within 3 weeks</div>
+          <h4>Place in intervention</h4>
+          <p>Within three weeks of screening, the team places identified students into intervention groups in Open Architect with a target skill and monitoring plan.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Progress-monitoring measures by grade</div>
+      <div class="kv reading" style="margin-top:0;">
+        <div class="k">Kindergarten</div>
+        <div class="v"><span class="measure-tag">LSF</span><span class="measure-tag">PSF</span> Letter-sound fluency or phoneme segmentation fluency.</div>
+        <div class="k">Grade 1</div>
+        <div class="v"><span class="measure-tag">LSF</span><span class="measure-tag">PSF</span><span class="measure-tag">ORF</span><span class="measure-tag">QPS</span> Add oral reading fluency and the Quick Phonics Screener.</div>
+        <div class="k">Grades 2&ndash;3</div>
+        <div class="v"><span class="measure-tag">LSF</span><span class="measure-tag">PSF</span><span class="measure-tag">ORF</span><span class="measure-tag">QPS</span> Same menu as Grade 1.</div>
+      </div>
+      <p class="reading">Select the measure that matches the student's diagnosed skill target, not simply the grade-level default. A student receiving PSF intervention is monitored with PSF; a student receiving ORF intervention is monitored with ORF. The same CBM tools serve as diagnostics when the team needs to narrow the specific skill need.</p>
+
+      <div class="subhead">Resource catalog</div>
+      <div class="filter-bar" data-filterbar="literacy">
+        <div class="filter-group" data-facet="band">
+          <span class="glabel">Grade</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="k-3">K&ndash;3</button>
+        </div>
+        <div class="filter-group" data-facet="tier">
+          <span class="glabel">Tier</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="2">Tier 2</button>
+          <button class="chip" data-val="3">Tier 3</button>
+        </div>
+        <div class="filter-group" data-facet="status">
+          <span class="glabel">Status</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="draft">Draft</button>
+          <button class="chip red" data-val="review">Under review</button>
+        </div>
+      </div>
+      <table class="catalog">
+        <thead>
+          <tr><th style="width:26%">Intervention</th><th>Role</th><th>Grade</th><th>Tier</th><th>Status</th></tr>
+        </thead>
+        <tbody data-catalogbody="literacy"></tbody>
+      </table>
+
+      <div class="callout reading" style="margin-top:32px;">
+        <h4>Resource selection: when to leave the core resource</h4>
+        <p>For K&ndash;3 literacy, CKLA ARG is the first-look resource because it preserves coherence with Tier 1. The bar for moving off it is high and the decision belongs to the team: start with ARG matched to the diagnosed skill, run it with fidelity, and only after nonresponse across two progress-monitoring points does the team approve a supplemental resource and log the rationale in Open Architect. Coherence holds even after a switch.</p>
+      </div>
+    </div>
+
+    <!-- SEL PANEL -->
+    <div class="subject-panel" data-panel="sel">
+      <div class="callout red reading" style="margin-top:0;">
+        <h4>Working draft</h4>
+        <p>This SEL catalog is drawn from the SEL working group's Tier 1/2/3 tables by grade band. Entry triggers, exit thresholds, and which supports are MTSS-owned versus referral pathways are still under review. Barnstable does not yet have a coherent K&ndash;12 SEL assessment system, so intervention decisions should use multiple data sources rather than a single score.</p>
+      </div>
+
+      <div class="subhead">Screening &amp; placement</div>
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="when">Ongoing</div>
+          <h4>Identify need</h4>
+          <p>DESSA (K&ndash;3) is the clearest current screener. Other grades use surveys, YouthTruth, SOS, attendance, and conduct data. The K&ndash;12 assessment plan is still being built.</p>
+        </div>
+        <div class="tl-step">
+          <div class="when">Interim</div>
+          <h4>Confirm with multiple sources</h4>
+          <p>Because the assessment system is uneven, the team confirms need using more than one data source before placing a student.</p>
+        </div>
+        <div class="tl-step">
+          <div class="when">Short cycle</div>
+          <h4>Place in support</h4>
+          <p>Tier 2 SEL support is generally a 6&ndash;8 week skill-focused group or structured check-in, recorded in Open Architect.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Resource catalog</div>
+      <div class="filter-bar" data-filterbar="sel">
+        <div class="filter-group" data-facet="band">
+          <span class="glabel">Grade</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="k-5">K&ndash;5</button>
+          <button class="chip" data-val="6-7">6&ndash;7</button>
+          <button class="chip" data-val="8-12">8&ndash;12</button>
+        </div>
+        <div class="filter-group" data-facet="tier">
+          <span class="glabel">Tier</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="1">Tier 1</button>
+          <button class="chip" data-val="2">Tier 2</button>
+          <button class="chip" data-val="3">Tier 3</button>
+        </div>
+        <div class="filter-group" data-facet="status">
+          <span class="glabel">Status</span>
+          <button class="chip active" data-val="all">All</button>
+          <button class="chip" data-val="draft">Draft</button>
+          <button class="chip red" data-val="review">Under review</button>
+        </div>
+      </div>
+      <table class="catalog">
+        <thead>
+          <tr><th style="width:30%">Support</th><th>Grade</th><th>Tier</th><th>Status</th></tr>
+        </thead>
+        <tbody data-catalogbody="sel"></tbody>
+      </table>
+      <p class="reading" style="margin-top:18px; font-size:14px; color:var(--bps-muted);">Tier 3 SEL entries are often intensive supports or referral pathways rather than MTSS-owned interventions. The team will mark which is which before this section is finalized.</p>
+    </div>
+
+    <!-- MATH PANEL -->
+    <div class="subject-panel" data-panel="math">
+      <div class="dev-panel reading" style="margin-top:8px;">
+        <span class="badge badge-review">Under development</span>
+        <h3>Mathematics intervention is coming next year</h3>
+        <p>The math team begins building this section next school year. It will follow the same structure as literacy: a screening and placement timeline, progress-monitoring measures by grade, a resource catalog, and a math coherence model aligned to the district core math program. Until then, math screening and intervention follow the general two-pathway process and the four-decision cycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section class="band" id="data">
+  <div class="wrap content">
+    <div class="eyebrow">Where the data lives</div>
+    <div class="section-head"><h2>Data &amp; Progress Monitoring</h2></div>
+    <p class="lead reading">Two systems run the BMTSS. Knowing what lives where keeps the process clean.</p>
+
+    <div class="kv reading">
+      <div class="k">Aspen (SIS)</div>
+      <div class="v">The system of record for who the student is: enrollment, demographics, schedules, grades, attendance, conduct, and formal records including special education documentation. Referrals and student support meetings are documented here.</div>
+      <div class="k">Open Architect</div>
+      <div class="v">The intervention management and progress-monitoring warehouse. Intervention groups, student assignments, progress logs, baselines, target skills, resources, and review dates live here. It tells you what intervention a student is getting and whether it is working.</div>
+    </div>
+
+    <div class="callout reading">
+      <p style="margin:0;"><strong>The short version:</strong> Aspen tells you who the student is and what their official record says. Open Architect tells you what intervention they are getting and whether it is working.</p>
+    </div>
+
+    <h3>How Open Architect supports the work</h3>
+    <ul class="reading">
+      <li><strong>Identify students</strong> using the student explorer to bring screening, benchmark, and attendance data together.</li>
+      <li><strong>Create intervention groups and assign students.</strong> The group is the working unit: a shared target skill, resource, schedule, and interventionist, with individual students as members.</li>
+      <li><strong>Keep progress logs</strong> for attendance, engagement, and scores tied to the group's target skill. The interventionist owns this entry.</li>
+      <li><strong>Review longitudinally.</strong> Groups and logs persist across years, so a student who exits in spring can be reviewed in fall against their own history.</li>
+    </ul>
+
+    <div class="callout red reading">
+      <h4>Ownership and verification</h4>
+      <p>The interventionist owns progress-monitoring entry. The principal, or the MTSS designee the principal names, verifies that records are complete and current. Open Architect's role-based permissions support this: staff see the data relevant to them, and the administrator holds the broader permission set needed to monitor completeness.</p>
+    </div>
+
+    <p class="reading" style="color:var(--bps-muted); font-size:14px;">Subject-specific progress-monitoring measures live with each subject under <a href="#interventions">Interventions</a>. For example, the K&ndash;3 literacy measures (LSF, PSF, ORF, QPS) appear on the Literacy tab.</p>
+
+    <div class="dev-panel reading" style="margin-top:36px;">
+      <span class="badge badge-review">Under development</span>
+      <h3>Data &amp; Assessment setup is still being finalized</h3>
+      <p>The Data &amp; Assessment team will confirm exact Open Architect fields, naming conventions, reporting windows, the data-entry workflow, and the STAR and CBM cut scores used for entrance and exit. This section will be updated once that guidance is set.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="band soft" id="resources">
+  <div class="wrap content">
+    <div class="eyebrow">Reference material</div>
+    <div class="section-head"><h2>Resources</h2></div>
+    <p class="lead reading">Supporting frameworks and reference documents that underpin the BMTSS.</p>
+
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">District Curriculum Accommodation Plan (DCAP)</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>The DCAP, required under M.G.L. c.71 &sect;38Q&frac12;, helps general education teachers analyze, assess, and accommodate diverse learners within the classroom. It documents the supports available in general education and clarifies the line between regular accommodations and the modifications that require an IEP or 504 plan.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">Universal Design for Learning (UDL)</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>UDL guides practice across three principles: multiple means of <strong>representation</strong> (perception, language and symbols, comprehension), multiple means of <strong>action and expression</strong> (physical action, expression and communication, executive function), and multiple means of <strong>engagement</strong> (recruiting interest, sustaining effort and persistence, self-regulation).</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">Positive Behavioral Interventions and Supports (PBIS)</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>PBIS is a preventative, school-wide framework built on four elements: outcomes, data, practices, and systems. It defines, teaches, and acknowledges expected behavior rather than waiting for misbehavior, establishing a climate where appropriate behavior is the norm.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">Early Literacy Intervention guidance <span class="badge badge-draft">Draft</span></span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>The K&ndash;3 early literacy section covers the 70/30 lesson model, coherent Tier 2 design, entrance and exit guidelines, diagnostic measures, and the CKLA ARG resource-selection sequence. STAR Reading is the universal screener; curriculum-based measures narrow the skill need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM TOOLS -->
+<section class="band" id="team">
+  <div class="wrap content">
+    <div class="eyebrow">For MTSS teams</div>
+    <div class="section-head"><h2>Team Tools</h2></div>
+    <p class="lead reading">Templates and planning structures teams use during the cycle.</p>
+
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">Tier 2 literacy intervention planning template</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>Student or group, grade</li>
+          <li>STAR Reading result and screening window</li>
+          <li>Diagnostic CBM evidence</li>
+          <li>Primary skill target and secondary CKLA Tier 1 access need</li>
+          <li>Tier 2 resource, beginning with CKLA ARG when appropriate</li>
+          <li>Frequency, duration, and group size</li>
+          <li>Progress-monitoring measure and schedule</li>
+          <li>Open Architect group and record created or updated</li>
+          <li>Review date and exit criteria</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">Student support meeting note-catcher</span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>Available in K&ndash;5 and 6&ndash;12 versions. Captures date, attendance, referral date, DCAP strategies used, meeting notes, and a determination. Every note-catcher ends with the four-decision marker: <strong>Continue / Adjust / Intensify / Exit</strong>, and a date to reconvene.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-head" aria-expanded="false"><span class="htext">SEL implementation protocol template <span class="badge badge-review">Under review</span></span><span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        <p>Used before an SEL support is added to the official catalog: intervention name, grade band, tier, target student profile, SEL competency, entry data, logistics, materials, staff role, family communication, progress-monitoring tool, fidelity check, exit criteria, Open Architect record, and committee approval status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--bps-navy);">Barnstable MTSS Manual</strong><br>
+      Internal staff resource &middot; Working draft
+    </div>
+    <div style="text-align:right;">
+      Sections marked <span class="badge badge-draft">Draft</span> or <span class="badge badge-review">Under review</span> are not yet district policy.<br>
+      Math and Data &amp; Assessment guidance still in development.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Mobile nav toggle ----
+const navToggle = document.querySelector('.nav-toggle');
+const primaryNav = document.getElementById('primaryNav');
+navToggle.addEventListener('click', () => {
+  const open = primaryNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+primaryNav.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => { primaryNav.classList.remove('open'); navToggle.setAttribute('aria-expanded', false); })
+);
+
+// ---- Accordions ----
+document.querySelectorAll('.acc-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const expanded = head.getAttribute('aria-expanded') === 'true';
+    const body = head.nextElementSibling;
+    head.setAttribute('aria-expanded', !expanded);
+    if (expanded) {
+      body.classList.remove('open');
+      body.style.maxHeight = null;
+    } else {
+      body.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
+
+// ---- Scroll spy ----
+const navLinks = [...document.querySelectorAll('.primary-nav a')];
+const sections = navLinks.map(l => document.querySelector(l.getAttribute('href')));
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => s && spy.observe(s));
+
+// ---- Intervention catalogs ----
+// Literacy: only resources named in the manual (CKLA ARG first-look + named supplementals).
+// SEL: drawn from the SEL working group's Tier 1/2/3 tables by grade band. Working draft.
+const catalogs = {
+  literacy: [
+    { name: 'CKLA ARG (Assessment & Remediation Guide)', band: 'k-3', tier: '2', role: 'First-look', status: 'draft' },
+    { name: 'Grade 3 CKLA Skills supplement', band: 'k-3', tier: '2', role: 'Supplement', status: 'review' },
+    { name: 'CKLA Intervention Toolbox', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'UFLI Foundations', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'Heggerty', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'Lively Letters', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'Read Naturally', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'IMSE', band: 'k-3', tier: '2', role: 'Supplemental', status: 'review' },
+    { name: 'Wilson', band: 'k-3', tier: '3', role: 'Supplemental', status: 'review' }
+  ],
+  sel: [
+    // K-5
+    { name: 'Universal SEL instruction & routines (Zones, Second Step, Responsive Classroom, Morning Meeting, PBIS)', band: 'k-5', tier: '1', status: 'draft' },
+    { name: 'Skill-focused small groups (Zones / Social Thinking, 6\u20138 weeks)', band: 'k-5', tier: '2', status: 'draft' },
+    { name: 'PATHS', band: 'k-5', tier: '2', status: 'draft' },
+    { name: 'Check-In / Check-Out (CICO)', band: 'k-5', tier: '2', status: 'draft' },
+    { name: 'Daily check-ins, lunch groups, mentoring', band: 'k-5', tier: '2', status: 'draft' },
+    { name: 'Individualized SEL / behavior plan & BIP', band: 'k-5', tier: '3', status: 'review' },
+    { name: '1:1 skill-building & individualized coping toolbox', band: 'k-5', tier: '3', status: 'review' },
+    { name: 'Safety planning / intensive counseling or referral', band: 'k-5', tier: '3', status: 'review' },
+    // 6-7
+    { name: 'Advisory, relationship mapping, SOS (Gr 7), behavior matrix routines', band: '6-7', tier: '1', status: 'draft' },
+    { name: 'Mentoring groups & social skills groups (counselor referral)', band: '6-7', tier: '2', status: 'draft' },
+    { name: 'CICO', band: '6-7', tier: '2', status: 'draft' },
+    { name: 'Restorative modules & peer mediation contracts', band: '6-7', tier: '2', status: 'draft' },
+    { name: 'Grief groups (Sharing Kindness or approved resource)', band: '6-7', tier: '2', status: 'review' },
+    { name: '1:1 mentoring & clinical individual or group services', band: '6-7', tier: '3', status: 'review' },
+    { name: 'Crossroads / restorative groups, PASS, safety plan, CRA', band: '6-7', tier: '3', status: 'review' },
+    // 8-12
+    { name: 'SOS prevention lessons, Advisory, Hope Squad, SCAP', band: '8-12', tier: '1', status: 'draft' },
+    { name: 'Restorative justice circles with mentors', band: '8-12', tier: '2', status: 'draft' },
+    { name: 'School-based counseling with SACs', band: '8-12', tier: '2', status: 'draft' },
+    { name: 'Student support plans (behavior, safety, academics, attendance)', band: '8-12', tier: '2', status: 'draft' },
+    { name: 'Chemical health education & PASS', band: '8-12', tier: '2', status: 'review' },
+    { name: 'ACE, Project Excel, Bridge / hospital-return supports', band: '8-12', tier: '3', status: 'review' },
+    { name: 'BIP, safety / crisis-return planning, clinical or community referral', band: '8-12', tier: '3', status: 'review' }
+  ]
+};
+
+const tierBadge = { '1': 'badge-t1', '2': 'badge-t2', '3': 'badge-t3' };
+const tierLabel = { '1': 'Tier 1', '2': 'Tier 2', '3': 'Tier 3' };
+const bandLabel = { 'k-3': 'K\u20133', 'k-5': 'K\u20135', '6-7': '6\u20137', '8-12': '8\u201312' };
+const statusBadge = { draft: ['badge-draft','Draft'], review: ['badge-review','Under review'], approved: ['badge-approved','Approved'] };
+
+// per-subject filter state
+const filterState = {
+  literacy: { band: 'all', tier: 'all', status: 'all' },
+  sel: { band: 'all', tier: 'all', status: 'all' }
+};
+
+function renderCatalog(subject) {
+  const body = document.querySelector(`[data-catalogbody="${subject}"]`);
+  if (!body) return;
+  const f = filterState[subject];
+  const rows = catalogs[subject].filter(i =>
+    (f.band === 'all' || i.band === f.band) &&
+    (f.tier === 'all' || i.tier === f.tier) &&
+    (f.status === 'all' || i.status === f.status)
+  );
+  const cols = subject === 'literacy' ? 5 : 4;
+  if (!rows.length) {
+    body.innerHTML = `<tr class="empty-row"><td colspan="${cols}">No entries match these filters. Try widening your selection.</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map(i => {
+    const [scls, slabel] = statusBadge[i.status];
+    const tierCell = `<td><span class="badge ${tierBadge[i.tier]}">${tierLabel[i.tier]}</span></td>`;
+    const statusCell = `<td><span class="badge ${scls}">${slabel}</span></td>`;
+    if (subject === 'literacy') {
+      const roleCls = i.role === 'First-look' ? 'role-first' : 'role-supp';
+      return `<tr>
+        <td><strong>${i.name}</strong></td>
+        <td><span class="role-tag ${roleCls}">${i.role}</span></td>
+        <td>${bandLabel[i.band]}</td>
+        ${tierCell}${statusCell}
+      </tr>`;
+    }
+    return `<tr>
+      <td><strong>${i.name}</strong></td>
+      <td>${bandLabel[i.band]}</td>
+      ${tierCell}${statusCell}
+    </tr>`;
+  }).join('');
+}
+
+// wire each subject's filter bar
+document.querySelectorAll('[data-filterbar]').forEach(bar => {
+  const subject = bar.dataset.filterbar;
+  bar.querySelectorAll('.filter-group').forEach(group => {
+    const facet = group.dataset.facet;
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        filterState[subject][facet] = chip.dataset.val;
+        renderCatalog(subject);
+      });
+    });
+  });
+});
+
+// subject tab switching
+const tabs = document.querySelectorAll('.subject-tab');
+const panels = document.querySelectorAll('.subject-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const subject = tab.dataset.subject;
+    tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === subject));
+  });
+});
+
+renderCatalog('literacy');
+renderCatalog('sel');
+</script>
+</body>
+</html>
